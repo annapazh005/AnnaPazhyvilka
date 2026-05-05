@@ -36,15 +36,13 @@
                         }
                     },
                     fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        // DSGVO-konforme System-Schriftarten (kein Laden von Google Servern)
+                        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
                     },
                 }
             }
         }
     </script>
-
-    <!-- Google Fonts: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
         * { transition: background-color 0.3s ease, border-color 0.3s ease, color 0.2s ease; }
@@ -84,7 +82,6 @@
             color: #6d5a72 !important;
         }
 
-        /* Reveal Animation Utility */
         .reveal {
             opacity: 0;
             transform: translateY(30px);
@@ -101,6 +98,18 @@
             z-index: 0;
             pointer-events: none;
         }
+        
+        /* Modal Style for Legal stuff */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 200;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .modal.active { display: block; }
     </style>
 </head>
 <body class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased font-sans">
@@ -151,9 +160,8 @@
         <!-- MAIN CONTENT -->
         <main class="flex-1 md:ml-72 bg-slate-50 dark:bg-slate-900/20 overflow-x-hidden">
             
-            <!-- SECTION 01: PROFIL -->
+            <!-- SECTION 01: PROFIL HERO -->
             <section id="profil" class="hero-gradient min-h-screen flex flex-col justify-center items-center text-center p-8 md:p-24 relative overflow-hidden section-target">
-                <!-- Floating shapes for playful look -->
                 <div class="floating-shape top-20 left-10 animate-float">
                     <svg width="100" height="100" viewBox="0 0 100 100" fill="white"><circle cx="50" cy="50" r="40" /></svg>
                 </div>
@@ -169,17 +177,6 @@
                         <p class="text-white/80 max-w-xl text-lg md:text-xl font-light mb-8 italic">
                             Werkstudentin mit Leidenschaft für <span class="font-bold text-white">Controlling</span>, Zahlen und kreative <span class="font-bold text-white">Digitalprojekte</span>.
                         </p>
-                        <div class="flex flex-wrap justify-center gap-4">
-                            <div class="px-6 py-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white text-xs font-bold uppercase tracking-widest animate-pulse-slow">
-                                📊 Controlling
-                            </div>
-                            <div class="px-6 py-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white text-xs font-bold uppercase tracking-widest animate-pulse-slow" style="animation-delay: 0.5s">
-                                📈 Datenanalyse
-                            </div>
-                            <div class="px-6 py-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white text-xs font-bold uppercase tracking-widest animate-pulse-slow" style="animation-delay: 1s">
-                                💻 Web Development
-                            </div>
-                        </div>
                     </div>
                 </div>
                 
@@ -188,35 +185,39 @@
                 </div>
             </section>
 
-            <!-- SECTION 01b: INTRO CARDS -->
+            <!-- SECTION 01b: ÜBER MICH -->
             <section class="p-8 md:p-16 lg:p-24 -mt-20 z-20 relative reveal">
-                <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-                    <div class="bg-white dark:bg-slate-900 p-12 md:p-16 shadow-xl rounded-sm border border-slate-100 dark:border-slate-800 hover:scale-[1.02] transition-transform">
-                        <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center mb-6">
-                            <span class="text-xl">📊</span>
+                <div class="max-w-6xl mx-auto bg-white dark:bg-slate-900 shadow-2xl rounded-sm overflow-hidden border border-slate-100 dark:border-slate-800">
+                    <div class="grid md:grid-cols-12 gap-0">
+                        <!-- Bild Platzhalter -->
+                        <div class="md:col-span-5 bg-slate-200 dark:bg-slate-800 min-h-[400px] relative overflow-hidden group">
+                            <div class="absolute inset-0 flex items-center justify-center text-slate-400 dark:text-slate-600 italic text-sm p-4 text-center">
+                                [ DEIN PORTRAIT FOTO ]<br>Rechte beim Fotografen beachten!
+                            </div>
+                            <div class="absolute inset-0 bg-brandViolet/10 mix-blend-multiply transition group-hover:bg-transparent"></div>
                         </div>
-                        <h3 class="text-2xl font-bold mb-4 text-slate-900 dark:text-white uppercase tracking-tight">Business & Finance</h3>
-                        <p class="text-slate-500 dark:text-slate-400 leading-relaxed text-sm">
-                            Durch meine Tätigkeit im Controlling verbinde ich wirtschaftliches Denken mit präziser Datenaufbereitung.
-                        </p>
-                    </div>
-                    <div class="bg-white/90 dark:bg-slate-800/50 backdrop-blur-sm p-12 md:p-16 shadow-xl rounded-sm border-2 border-slate-900 dark:border-white hover:scale-[1.02] transition-transform">
-                        <div class="w-12 h-12 bg-brandViolet/20 rounded-full flex items-center justify-center mb-6">
-                            <span class="text-xl">🚀</span>
+                        <!-- Text Bereich -->
+                        <div class="md:col-span-7 p-10 md:p-16 flex flex-col justify-center">
+                            <h2 class="text-accent uppercase tracking-widest text-sm font-bold mb-6">01 Über mich</h2>
+                            <h3 class="text-3xl md:text-4xl font-bold mb-8 text-slate-900 dark:text-white leading-tight">Zahlen verstehen.<br><span class="italic text-brandViolet">Digitale Welten gestalten.</span></h3>
+                            <div class="space-y-6 text-slate-600 dark:text-slate-400 leading-relaxed">
+                                <p>
+                                    Ich bin eine engagierte Werkstudentin im Bereich Controlling, die über den Tellerrand der reinen Betriebswirtschaft hinausblickt. In einer Welt, die zunehmend von Daten getrieben wird, sehe ich meine Stärke in der Verbindung von präziser Analyse und technischer Umsetzung.
+                                </p>
+                                <p>
+                                    Ob es um die Optimierung von Reporting-Strukturen geht oder die Entwicklung kleinerer Web-Applikationen – ich liebe es, komplexe Probleme in effiziente und ästhetische Lösungen zu verwandeln.
+                                </p>
+                            </div>
                         </div>
-                        <h3 class="text-2xl font-bold mb-4 text-slate-900 dark:text-white uppercase tracking-tight">Eigene Projekte</h3>
-                        <p class="text-slate-500 dark:text-slate-400 leading-relaxed text-sm italic">
-                            Neben dem Studium realisiere ich eigene Projekte wie Warenwirtschaftssysteme und Webseiten, um Theorie und Praxis zu vereinen.
-                        </p>
                     </div>
                 </div>
             </section>
 
-            <!-- SECTION 02: PROJEKTE (Uni & Eigenbau) -->
+            <!-- SECTION 02: PROJEKTE -->
             <section id="projekte" class="p-8 md:p-24 lg:p-32 section-target">
-                <h2 class="text-slate-400 uppercase tracking-widest text-[10px] font-bold mb-16 italic underline underline-offset-8 decoration-accent">02 Uni- & Eigenprojekte</h2>
+                <h2 class="text-slate-400 uppercase tracking-widest text-sm font-bold mb-16 italic underline underline-offset-8 decoration-accent">02 Uni- & Eigenprojekte</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-                    <!-- Projekt 1: Warenwirtschaftssystem -->
+                    <!-- Projekt 1 -->
                     <div class="group reveal">
                         <div class="aspect-video bg-white dark:bg-slate-900 overflow-hidden border border-slate-100 dark:border-slate-800 shadow-sm transition-all cursor-pointer relative">
                             <div class="absolute inset-0 bg-brandViolet/80 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center z-10 p-6 text-center">
@@ -228,16 +229,9 @@
                                 <span class="text-slate-300 dark:text-slate-800 text-3xl font-black italic uppercase text-center px-4 leading-tight">Warenwirtschafts-<br>System</span>
                             </div>
                         </div>
-                        <div class="mt-6 flex justify-between items-start">
-                            <div>
-                                <h4 class="text-lg font-bold dark:text-white">Inventar-Lösung (Uni)</h4>
-                                <p class="text-slate-500 text-xs mt-1">Konzeption & Datenbank-Modellierung</p>
-                            </div>
-                            <span class="bg-accent/10 text-accent px-2 py-1 text-[10px] font-bold rounded">STUDIUM</span>
-                        </div>
                     </div>
 
-                    <!-- Projekt 2: Webseite -->
+                    <!-- Projekt 2 -->
                     <div class="group reveal" style="transition-delay: 0.2s">
                         <div class="aspect-video bg-white dark:bg-slate-900 overflow-hidden border border-slate-100 dark:border-slate-800 shadow-sm transition-all cursor-pointer relative">
                             <div class="absolute inset-0 bg-accent/80 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center z-10 p-6 text-center">
@@ -249,52 +243,35 @@
                                 <span class="text-slate-300 dark:text-slate-800 text-3xl font-black italic uppercase">Web-Design</span>
                             </div>
                         </div>
-                        <div class="mt-6 flex justify-between items-start">
-                            <div>
-                                <h4 class="text-lg font-bold dark:text-white">Portfolio Website</h4>
-                                <p class="text-slate-500 text-xs mt-1">Personal Branding & Coding</p>
-                            </div>
-                            <span class="bg-brandViolet/10 text-brandViolet px-2 py-1 text-[10px] font-bold rounded">EIGENPROJEKT</span>
-                        </div>
                     </div>
                 </div>
             </section>
 
             <!-- SECTION 03: WERDEGANG -->
             <section id="erfahrung" class="p-8 md:p-24 lg:p-32 border-t border-slate-100 dark:border-slate-900 section-target">
-                <h2 class="text-slate-400 uppercase tracking-widest text-[10px] font-bold mb-16 italic underline underline-offset-8 decoration-accent">03 Lebenslauf & Stationen</h2>
+                <h2 class="text-slate-400 uppercase tracking-widest text-sm font-bold mb-16 italic underline underline-offset-8 decoration-accent">03 Lebenslauf & Stationen</h2>
                 <div class="max-w-3xl space-y-16 relative reveal">
                     <div class="absolute left-[7px] top-4 bottom-4 w-px bg-slate-200 dark:bg-slate-800"></div>
 
-                    <!-- Controlling Werkstudentin -->
+                    <!-- Station 1 -->
                     <div class="pl-12 relative group">
                         <div class="absolute left-0 top-2 w-4 h-4 rounded-full border-2 border-accent bg-white dark:bg-slate-950 group-hover:scale-150 transition-transform"></div>
                         <div class="text-xs font-bold text-accent uppercase mb-1">HEUTE — 2024</div>
                         <h4 class="text-xl font-bold italic dark:text-white">Werkstudentin im Controlling</h4>
                         <div class="text-slate-900 dark:text-white text-sm font-medium mb-3">Musterfirma GmbH, Hamburg</div>
                         <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-                            Unterstützung bei Monatsabschlüssen, Abweichungsanalysen und der Pflege des ERP-Systems. Erstellung von automatisierten Reporting-Templates in Excel.
+                            Unterstützung bei Monatsabschlüssen, Abweichungsanalysen und der Pflege des ERP-Systems.
                         </p>
                     </div>
 
-                    <!-- Anderer Job / Werkstudentin -->
+                    <!-- Station 2 -->
                     <div class="pl-12 relative group">
                         <div class="absolute left-0 top-2 w-4 h-4 rounded-full border-2 border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 group-hover:scale-150 transition-transform"></div>
                         <div class="text-xs font-bold text-slate-400 uppercase mb-1">2023 — 2024</div>
                         <h4 class="text-xl font-bold italic dark:text-white">Werkstudentin / Support</h4>
                         <div class="text-slate-900 dark:text-white text-sm font-medium mb-3">Service & Digital Agency</div>
                         <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-                            Kundenkommunikation und Unterstützung im operativen Tagesgeschäft. Mitarbeit an internen Prozessoptimierungen.
-                        </p>
-                    </div>
-
-                    <!-- Nebenjob -->
-                    <div class="pl-12 relative group">
-                        <div class="absolute left-0 top-2 w-4 h-4 rounded-full border-2 border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 group-hover:scale-150 transition-transform"></div>
-                        <div class="text-xs font-bold text-slate-400 uppercase mb-1">2022 — 2023</div>
-                        <h4 class="text-xl font-bold italic dark:text-white">Studentische Hilfskraft</h4>
-                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-                            Verschiedene Tätigkeiten zur Studienfinanzierung, unter anderem im Bereich Datenpflege und Dokumentation.
+                            Mitarbeit an internen Prozessoptimierungen und Kundenkommunikation.
                         </p>
                     </div>
                 </div>
@@ -302,29 +279,29 @@
 
             <!-- SECTION 04: SKILLS -->
             <section id="skills" class="p-8 md:p-24 lg:p-32 border-t border-slate-100 dark:border-slate-900 section-target reveal">
-                <h2 class="text-slate-400 uppercase tracking-widest text-[10px] font-bold mb-16 italic underline underline-offset-8 decoration-accent">04 Skills & Kompetenzen</h2>
+                <h2 class="text-slate-400 uppercase tracking-widest text-sm font-bold mb-16 italic underline underline-offset-8 decoration-accent">04 Skills & Kompetenzen</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
                     <div class="p-8 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-900 transition-all group rounded-lg">
                         <div class="text-2xl mb-4 group-hover:rotate-12 transition-transform">📊</div>
                         <h5 class="font-bold dark:text-white text-sm tracking-tight mb-2">Business / IT</h5>
-                        <p class="text-slate-400 text-[11px] leading-relaxed italic">Controlling-Grundlagen, ERP-Systeme, SQL Datenbanken, Warenwirtschaft</p>
+                        <p class="text-slate-400 text-[11px] leading-relaxed italic">Controlling, ERP, SQL, Warenwirtschaft</p>
                     </div>
                     <div class="p-8 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-900 transition-all group rounded-lg">
                         <div class="text-2xl mb-4 group-hover:rotate-12 transition-transform">📉</div>
                         <h5 class="font-bold dark:text-white text-sm tracking-tight mb-2">Tools</h5>
-                        <p class="text-slate-400 text-[11px] leading-relaxed italic">Microsoft Excel (Advanced), SAP Grundkenntnisse, Figma, MS Office</p>
+                        <p class="text-slate-400 text-[11px] leading-relaxed italic">Excel (Advanced), SAP, Figma, MS Office</p>
                     </div>
                     <div class="p-8 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-900 transition-all group rounded-lg">
                         <div class="text-2xl mb-4 group-hover:rotate-12 transition-transform">💻</div>
                         <h5 class="font-bold dark:text-white text-sm tracking-tight mb-2">Development</h5>
-                        <p class="text-slate-400 text-[11px] leading-relaxed italic">HTML5, CSS3, Tailwind CSS, Grundkenntnisse in Java & JavaScript</p>
+                        <p class="text-slate-400 text-[11px] leading-relaxed italic">HTML5, CSS3, Tailwind, JS Grundlagen</p>
                     </div>
                 </div>
             </section>
 
             <!-- SECTION 05: KONTAKT -->
             <section id="kontakt" class="p-8 md:p-24 lg:p-32 bg-slate-950 text-white section-target">
-                <h2 class="text-slate-500 uppercase tracking-widest text-[10px] font-bold mb-8">05 Get in Touch</h2>
+                <h2 class="text-slate-500 uppercase tracking-widest text-sm font-bold mb-8 italic">05 Get in Touch</h2>
                 <div class="space-y-12">
                     <h3 class="text-4xl md:text-7xl font-bold tracking-tighter reveal">
                         Bereit für neue <span class="text-accent italic">Herausforderungen.</span>
@@ -341,13 +318,23 @@
                     <div class="pt-24 flex flex-col md:flex-row justify-between gap-12 text-slate-500 font-medium text-xs border-t border-white/5 reveal">
                         <p>© 2026 A.P. Portfolio — Werkstudentin</p>
                         <div class="flex gap-6">
-                            <a href="#" class="hover:text-white transition">LINKEDIN</a>
-                            <a href="#" class="hover:text-white transition">IMPRESSUM</a>
+                            <button onclick="toggleModal('impressum')" class="hover:text-white transition uppercase">IMPRESSUM</button>
+                            <button onclick="toggleModal('datenschutz')" class="hover:text-white transition uppercase">DATENSCHUTZ</button>
                         </div>
                     </div>
                 </div>
             </section>
         </main>
+    </div>
+
+    <!-- MODAL FOR LEGAL CONTENT -->
+    <div id="legal-modal" class="modal">
+        <div class="max-w-4xl mx-auto bg-white dark:bg-slate-900 p-8 md:p-16 rounded-sm relative mt-10">
+            <button onclick="toggleModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 dark:hover:text-white">SCHLIESSEN ✕</button>
+            <div id="modal-content" class="prose dark:prose-invert max-w-none">
+                <!-- Content will be injected here -->
+            </div>
+        </div>
     </div>
 
     <!-- THEME TOGGLE -->
@@ -390,6 +377,38 @@
             });
         });
 
+        // MODAL LOGIC FOR LEGAL
+        function toggleModal(type) {
+            const modal = document.getElementById('legal-modal');
+            const content = document.getElementById('modal-content');
+            
+            if (!type) {
+                modal.classList.remove('active');
+                return;
+            }
+
+            if (type === 'impressum') {
+                content.innerHTML = `
+                    <h2 class="text-2xl font-bold mb-4">Impressum</h2>
+                    <p class="mb-2">Angaben gemäß § 5 TMG:</p>
+                    <p class="font-bold">Dein Vorname Nachname</p>
+                    <p>Deine Straße Hausnummer</p>
+                    <p>PLZ Ort</p>
+                    <h3 class="font-bold mt-4">Kontakt:</h3>
+                    <p>E-Mail: deine-email@beispiel.de</p>
+                    <p class="mt-4 text-sm text-slate-500">Hinweis: Als Werkstudentin/Privatperson ist dies ein Portfolio zur Jobsuche.</p>
+                `;
+            } else if (type === 'datenschutz') {
+                content.innerHTML = `
+                    <h2 class="text-2xl font-bold mb-4">Datenschutzerklärung</h2>
+                    <p>Diese Website erhebt keine personenbezogenen Daten durch Tracking-Tools oder Kontaktformulare.</p>
+                    <h3 class="font-bold mt-4">Server-Log-Files</h3>
+                    <p>Der Provider der Seiten erhebt und speichert automatisch Informationen in sogenannten Server-Log-Files, die Ihr Browser automatisch an uns übermittelt.</p>
+                `;
+            }
+            modal.classList.add('active');
+        }
+
         // COPY EMAIL
         function copyEmail() {
             const email = "deine-email@beispiel.de";
@@ -407,5 +426,5 @@
             themeIcon.innerText = '☀️';
         }
     </script>
-</body>
+</body> 
 </html>
